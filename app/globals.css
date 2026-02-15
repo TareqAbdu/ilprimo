@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-tajawal), 'Tajawal', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --font-heading: var(--font-tajawal), 'Tajawal', system-ui, sans-serif;
+  
+  /* iL Primo For Tech Brand Colors */
+  --color-background: oklch(0.99 0 0);
+  --color-foreground: oklch(0.18 0.05 280);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.18 0.05 280);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.18 0.05 280);
+  
+  /* Deep Purple - Primary */
+  --color-primary: oklch(0.35 0.15 290);
+  --color-primary-foreground: oklch(0.99 0 0);
+  
+  /* Light Purple Background */
+  --color-secondary: oklch(0.95 0.03 290);
+  --color-secondary-foreground: oklch(0.35 0.15 290);
+  
+  /* Muted */
+  --color-muted: oklch(0.97 0.01 290);
+  --color-muted-foreground: oklch(0.45 0.05 280);
+  
+  /* Orange Accent */
+  --color-accent: oklch(0.75 0.18 55);
+  --color-accent-foreground: oklch(0.15 0.05 55);
+  
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: oklch(0.99 0 0);
+  --color-border: oklch(0.92 0.01 290);
+  --color-input: oklch(0.92 0.01 290);
+  --color-ring: oklch(0.35 0.15 290);
+  
+  /* Chart colors using brand palette */
+  --color-chart-1: oklch(0.35 0.15 290);
+  --color-chart-2: oklch(0.75 0.18 55);
+  --color-chart-3: oklch(0.45 0.12 290);
+  --color-chart-4: oklch(0.65 0.15 55);
+  --color-chart-5: oklch(0.55 0.10 290);
+  
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 1rem;
+  
+  --color-sidebar: oklch(0.99 0 0);
+  --color-sidebar-foreground: oklch(0.18 0.05 280);
+  --color-sidebar-primary: oklch(0.35 0.15 290);
+  --color-sidebar-primary-foreground: oklch(0.99 0 0);
+  --color-sidebar-accent: oklch(0.95 0.03 290);
+  --color-sidebar-accent-foreground: oklch(0.35 0.15 290);
+  --color-sidebar-border: oklch(0.92 0.01 290);
+  --color-sidebar-ring: oklch(0.35 0.15 290);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* RTL Support for Arabic */
+  [dir="rtl"] {
+    text-align: right;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.97 0.01 290);
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.15 290);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.75 0.18 55);
+}
+
+/* Custom Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Selection color */
+::selection {
+  background: oklch(0.35 0.15 290 / 0.3);
+  color: oklch(0.18 0.05 280);
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid oklch(0.35 0.15 290);
+  outline-offset: 2px;
+}
